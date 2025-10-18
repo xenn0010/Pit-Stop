@@ -1,0 +1,66 @@
+      *****************************************************************
+      * LEGACY COBOL BANKING SYSTEM - FUND TRANSFER MODULE
+      * HANDLES INTER-ACCOUNT TRANSFERS
+      * CRITICAL BUSINESS LOGIC - DO NOT MODIFY
+      *****************************************************************
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. FUND-TRANSFER.
+
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01  WS-FROM-ACCOUNT         PIC 9(10).
+       01  WS-TO-ACCOUNT           PIC 9(10).
+       01  WS-TRANSFER-AMOUNT      PIC S9(9)V99 COMP-3.
+       01  WS-FROM-BALANCE         PIC S9(9)V99 COMP-3.
+       01  WS-TO-BALANCE           PIC S9(9)V99 COMP-3.
+       01  WS-TRANSFER-STATUS      PIC XX.
+           88 TRANSFER-SUCCESS     VALUE '00'.
+           88 TRANSFER-FAILED      VALUE '99'.
+       01  WS-ERROR-MESSAGE        PIC X(80).
+
+       PROCEDURE DIVISION.
+       MAIN-TRANSFER-LOGIC.
+           PERFORM GET-TRANSFER-DETAILS
+           PERFORM VALIDATE-ACCOUNTS
+           PERFORM EXECUTE-TRANSFER
+           PERFORM LOG-TRANSACTION
+           STOP RUN.
+
+       GET-TRANSFER-DETAILS.
+           DISPLAY 'ENTER FROM ACCOUNT: '
+           ACCEPT WS-FROM-ACCOUNT
+           DISPLAY 'ENTER TO ACCOUNT: '
+           ACCEPT WS-TO-ACCOUNT
+           DISPLAY 'ENTER TRANSFER AMOUNT: '
+           ACCEPT WS-TRANSFER-AMOUNT.
+
+       VALIDATE-ACCOUNTS.
+           IF WS-FROM-ACCOUNT = WS-TO-ACCOUNT
+               MOVE 'ERROR: CANNOT TRANSFER TO SAME ACCOUNT'
+                   TO WS-ERROR-MESSAGE
+               MOVE '99' TO WS-TRANSFER-STATUS
+           ELSE IF WS-TRANSFER-AMOUNT <= 0
+               MOVE 'ERROR: INVALID TRANSFER AMOUNT'
+                   TO WS-ERROR-MESSAGE
+               MOVE '99' TO WS-TRANSFER-STATUS
+           ELSE
+               MOVE '00' TO WS-TRANSFER-STATUS
+           END-IF.
+
+       EXECUTE-TRANSFER.
+           IF TRANSFER-SUCCESS
+               COMPUTE WS-FROM-BALANCE = WS-FROM-BALANCE -
+                       WS-TRANSFER-AMOUNT
+               COMPUTE WS-TO-BALANCE = WS-TO-BALANCE +
+                       WS-TRANSFER-AMOUNT
+               DISPLAY 'TRANSFER COMPLETED SUCCESSFULLY'
+           ELSE
+               DISPLAY 'TRANSFER FAILED: ' WS-ERROR-MESSAGE
+           END-IF.
+
+       LOG-TRANSACTION.
+           DISPLAY 'TRANSFER LOG:'
+           DISPLAY 'FROM: ' WS-FROM-ACCOUNT
+           DISPLAY 'TO: ' WS-TO-ACCOUNT
+           DISPLAY 'AMOUNT: ' WS-TRANSFER-AMOUNT
+           DISPLAY 'STATUS: ' WS-TRANSFER-STATUS.

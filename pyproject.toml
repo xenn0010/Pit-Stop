@@ -1,0 +1,50 @@
+[project]
+name = "pitstop"
+version = "0.1.0"
+description = "PitStop - AI-powered legacy code migration platform with multi-agent orchestration and isolated testing"
+authors = [{ name = "PitStop Team" }]
+readme = "README.md"
+license = { text = "Proprietary" }
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.6.0",
+    "rich>=13.7.0",
+    "httpx>=0.27.0",
+    "anyio>=4.3.0",
+    "structlog>=24.1.0",
+    "networkx>=3.2.1",
+    "sqlmodel>=0.0.18",
+    "tenacity>=8.2.3",
+    "fastapi>=0.111.0",
+    "uvicorn>=0.27.0",
+    "pyyaml>=6.0.1",
+    "daytona-sdk>=0.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.1.0",
+    "pytest-asyncio>=0.23.5",
+    "ruff>=0.3.0",
+    "mypy>=1.8.0",
+]
+
+[build-system]
+requires = ["hatchling>=1.21.1"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "README.md", "pyproject.toml"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pitstop"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+minversion = "8.1"
+addopts = "-ra -q"
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

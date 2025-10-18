@@ -1,0 +1,55 @@
+workspace:
+  name: "daytona-dev"
+  root_path: "/workspace"
+  storage_bucket: "/workspace/storage"
+phases:
+  - phase_name: "pitstop.phases.intake.IntakePhase"
+    agents:
+      - agent_type: "intake.snapshot"
+        enabled: true
+        max_retries: 2
+        timeout_seconds: 60
+  - phase_name: "pitstop.phases.analysis.AnalysisPhase"
+    agents:
+      - agent_type: "analysis.static"
+        provider:
+          provider_type: "anthropic"
+          model: "claude-sonnet-4-5-20250929"
+          api_key_env: "ANTHROPIC_API_KEY"
+      - agent_type: "analysis.runtime"
+        provider:
+          provider_type: "openai"
+          model: "gpt-4o"
+          api_key_env: "OPENAI_API_KEY"
+  - phase_name: "pitstop.phases.planning.PlanningPhase"
+    agents:
+      - agent_type: "planning.architecture"
+        provider:
+          provider_type: "openai"
+          model: "gpt-4o"
+          api_key_env: "OPENAI_API_KEY"
+      - agent_type: "planning.task_allocator"
+        provider:
+          provider_type: "anthropic"
+          model: "claude-3-5-sonnet-20241022"
+          api_key_env: "ANTHROPIC_API_KEY"
+  - phase_name: "pitstop.phases.rewrite.RewritePhase"
+    agents:
+      - agent_type: "rewrite.coder"
+        provider:
+          provider_type: "anthropic"
+          model: "claude-3-5-sonnet-20241022"
+          api_key_env: "ANTHROPIC_API_KEY"
+      - agent_type: "rewrite.verifier"
+        provider:
+          provider_type: "openai"
+          model: "gpt-4o"
+          api_key_env: "OPENAI_API_KEY"
+  - phase_name: "pitstop.phases.parallel.ParallelValidationPhase"
+    agents:
+      - agent_type: "parallel.deployment"
+      - agent_type: "parallel.differential"
+        provider:
+          provider_type: "gemini"
+          model: "gemini-2.0-flash"
+          api_key_env: "GEMINI_API_KEY"

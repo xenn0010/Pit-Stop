@@ -1,0 +1,70 @@
+[
+  {
+    "eval_id": "d7db0b40",
+    "timestamp": "2025-10-18T21:09:03.134363",
+    "source_file": "simple_hello_world",
+    "source_language": "COBOL",
+    "target_language": "Python",
+    "provider_used": "anthropic",
+    "model_used": "claude-3-5-sonnet-20241022",
+    "migration_time_seconds": 2.5492098331451416,
+    "metrics": {
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_total": 0,
+      "output_match_rate": 0.5,
+      "complexity_score": 1.0,
+      "code_smell_count": 0,
+      "execution_time_ratio": null,
+      "memory_usage_ratio": null,
+      "security_issues_count": 0,
+      "security_critical_count": 0,
+      "maintainability_index": 100.0,
+      "documentation_coverage": 0.0,
+      "ai_functional_score": 1.0,
+      "ai_quality_score": 0.7,
+      "ai_equivalence_score": null
+    },
+    "category_scores": {
+      "functional": {
+        "name": "Functional Correctness",
+        "score": 0.625,
+        "weight": 2.0,
+        "details": "0/0 tests passed, 50.0% output match",
+        "passed": false
+      },
+      "quality": {
+        "name": "Code Quality",
+        "score": 0.85,
+        "weight": 1.5,
+        "details": "Complexity: 1.00, Smells: 0",
+        "passed": true
+      },
+      "performance": {
+        "name": "Performance",
+        "score": 1.0,
+        "weight": 1.0,
+        "details": "Not measured",
+        "passed": true
+      },
+      "security": {
+        "name": "Security",
+        "score": 1.0,
+        "weight": 1.5,
+        "details": "0 issues (0 critical)",
+        "passed": true
+      },
+      "maintainability": {
+        "name": "Maintainability",
+        "score": 0.5,
+        "weight": 1.0,
+        "details": "MI: 100.0, Docs: 0.0%",
+        "passed": false
+      }
+    },
+    "overall_score": 0.7892857142857144,
+    "passed": false,
+    "errors": [],
+    "warnings": []
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl https://api.openai.com/v1/models -H \"Authorization: Bearer $OPENAI_API_KEY\")",
+      "Bash(curl https://api.anthropic.com/v1/models -H \"x-api-key: $ANTHROPIC_API_KEY\" -H \"anthropic-version: 2023-06-01\")",
+      "Bash(curl \"https://generativelanguage.googleapis.com/v1/models?key=$GEMINI_API_KEY\")",
+      "Bash(set -a)",
+      "Bash(. .env)",
+      "Bash(set +a)",
+      "Bash(.venv/Scripts/python -m pytest tests/ -v)",
+      "Bash(.venv/Scripts/pip install -e \".[dev]\")",
+      "Bash(.venv/Scripts/pip:*)",
+      "Bash(daytona:*)",
+      "Bash(where:*)",
+      "Bash(.venv/Scripts/python -m pytest tests/ -v -s)",
+      "Bash(.venv/Scripts/python:*)",
+      "Bash(timeout:*)",
+      "Bash(docker run:*)",
+      "Bash(.venvScriptsactivate)",
+      "Bash(python -c \"import sys; print(''Python:'', sys.executable)\")",
+      "Bash(.venv/Scripts/python.exe:*)",
+      "Bash(findstr:*)",
+      "Bash(Select-String -Pattern \"TEST:|PASS|FAIL|SKIP|SUMMARY|Passed|Failed|SUCCESS\" -Context 0,1)",
+      "Bash(Select-String -Pattern \"PITSTOP:|PHASE|AI|passed|failed|PASS|WARN\")",
+      "Bash(Select-Object -First 30)",
+      "Bash(set PITSTOP_FORCE_REAL_APIS=1)",
+      "Bash($env:PITSTOP_FORCE_REAL_APIS=\"1\")",
+      "Bash(cat:*)",
+      "Bash(curl:*)",
+      "Bash(taskkill:*)",
+      "Bash(git init:*)",
+      "Bash(git remote add:*)",
+      "Bash(git add:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
